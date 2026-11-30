@@ -1,0 +1,1 @@
+{ "name": "دِيرَة | DEERA", "short_name": "دِيرَة", "lang": "ar", "dir": "rtl", "start_url": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#0d2e24", "theme_color": "#0d2e24", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
