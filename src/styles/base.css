@@ -1,0 +1,68 @@
+/* دِيرَة | DEERA — الهوية البصرية
+   المفهوم: خشبة عرض وثائقية بنسبة 16:9 على أرضية رملية، بإطار أخضر داكن وخيط ذهبي.
+   الألوان: أخضر داكن، ذهبي هادئ، عاجي، رملي، أزرق بحري. */
+:root {
+  --green-900: #0d2e24;
+  --green-700: #17473a;
+  --green-500: #2a6b55;
+  --gold: #c5a059;
+  --gold-soft: #e2cc94;
+  --ivory: #f7f2e6;
+  --sand-100: #efe4cc;
+  --sand-300: #d8c39a;
+  --sand-600: #9c7f52;
+  --navy: #13324b;
+  --navy-700: #0c2236;
+  --ink: #1d231f;
+  --ink-soft: #4a5249;
+  --danger: #a3402f;
+  --ok: #2f7a4f;
+
+  /* رموز الواجهة (تتبدل مع الوضع الداكن) */
+  --bg: #ebe1cb;
+  --surface: #f7f2e6;
+  --surface-2: #efe4cc;
+  --fg: #1d231f;
+  --fg-soft: #4a5249;
+  --line: #cdb98f;
+  --accent: #17473a;
+  --accent-fg: #f7f2e6;
+  --chrome: #0d2e24;
+  --chrome-fg: #f3ead3;
+
+  --u1: #8b5a2b;
+  --u2: #1e6b47;
+  --u3: #1f5e8c;
+  --u4: #b07d2a;
+  --u5: #2b4466;
+
+  --font-body: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Reem Kufi', 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', sans-serif;
+  --font-quran: 'Amiri', 'Traditional Arabic', serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1a15; --surface: #12261f; --surface-2: #183128; --fg: #f1e9d6; --fg-soft: #c9bea3;
+    --line: #2f4a3f; --accent: #c5a059; --accent-fg: #0d2e24; --chrome: #07130f; --chrome-fg: #f1e9d6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1a15; --surface: #12261f; --surface-2: #183128; --fg: #f1e9d6; --fg-soft: #c9bea3;
+  --line: #2f4a3f; --accent: #c5a059; --accent-fg: #0d2e24; --chrome: #07130f; --chrome-fg: #f1e9d6;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  font-size: 16px; line-height: 1.7; -webkit-tap-highlight-color: transparent; overflow: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
