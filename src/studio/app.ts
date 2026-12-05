@@ -87,11 +87,37 @@ export function home(selUnit?: number) {
             linkBtn('remote', 'هاتف المعلم (تحكم عن بعد)', () => { location.hash = 'remote'; }),
             linkBtn('book', 'دليل المعلم', () => guide())))),
       h('section', { class: 'hm-main' },
+        whyDeera(),
         h('h2', { class: 'hm-h', text: 'اختر الوحدة التعلمية' }), units,
         lessons,
         h('div', { class: 'hm-cta' }, startBtn)),
     ));
   gsap.from('.hm-unit', { opacity: 0, y: 20, stagger: .06, duration: .5 });
+}
+
+/** قسم «لماذا دِيرَة؟»: عنوان يُكتب حرفًا حرفًا، خط ذهبي يُرسم، ثم النص كلمةً كلمة */
+function whyDeera() {
+  const TEXT = '«لأن الاسم يعكس الهوية الكويتية ومضمون المنهج، ويعبّر عن فكرة الموقع في استكشاف تاريخ الوطن وجغرافيته بأسلوب بصري تفاعلي مبتكر.»';
+  const title = h('h2', { class: 'why-t', 'aria-label': 'لماذا دِيرَة؟' });
+  // الكلمات تبقى متصلة الحروف (العربية)، فالحركة على مستوى الكلمة
+  ['لماذا', 'دِيرَة؟'].forEach((w, i) => title.append(h('span', { class: 'why-tw' + (i === 1 ? ' why-name' : ''), text: w, 'aria-hidden': 'true' }), ' '));
+  const line = h('span', { class: 'why-line', 'aria-hidden': 'true' });
+  const p = h('p', { class: 'why-p', 'aria-label': TEXT });
+  TEXT.split(' ').forEach(w => p.append(h('span', { class: 'why-w', text: w, 'aria-hidden': 'true' }), ' '));
+  const glow = h('span', { class: 'why-glow', 'aria-hidden': 'true' });
+  const box = h('section', { class: 'why', 'aria-label': 'لماذا دِيرَة؟' }, glow, h('span', { class: 'why-mark', 'aria-hidden': 'true', text: 'د' }), title, line, p);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) requestAnimationFrame(() => {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.fromTo(box, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6 })
+      .fromTo(box.querySelector('.why-mark'), { opacity: 0, scale: .6, rotate: -8 }, { opacity: .08, scale: 1, rotate: 0, duration: 1.4 }, 0)
+      .fromTo(title.querySelectorAll('.why-tw'), { opacity: 0, y: 34, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .8, stagger: .22 }, .15)
+      .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power2.inOut' }, '-=.3')
+      .fromTo(p.querySelectorAll('.why-w'), { opacity: 0, y: 12, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, stagger: .045 }, '-=.4')
+      .fromTo(glow, { xPercent: 60, opacity: 0 }, { xPercent: -60, opacity: 1, duration: 2.2, ease: 'sine.inOut' }, .3)
+      .to(glow, { opacity: 0, duration: .8 });
+  });
+  return box;
 }
 
 function linkBtn(ic: string, label: string, fn: () => void) {

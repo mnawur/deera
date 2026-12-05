@@ -251,3 +251,15 @@ body:has(.view-presenter), body:has(.view-remote) { overflow: auto; }
   .pl-controls { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
   .pl-controls .ib { width: 44px; height: 40px; } .pl-controls .ib.primary { width: 60px; }
 }
+
+/* ---------- لماذا دِيرَة؟ ---------- */
+.why { position: relative; overflow: hidden; border-radius: 20px; padding: 26px 32px 24px; background: linear-gradient(135deg, var(--green-900) 0%, #17392f 60%, #1d4438 100%); color: var(--ivory); box-shadow: 0 14px 34px rgba(15,42,34,.22); border: 1px solid rgba(197,160,89,.35); }
+.why-t { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 1.25; position: relative; z-index: 1; }
+.why-tw { display: inline-block; }
+.why-name { color: var(--gold); }
+.why-line { display: block; width: 160px; height: 3px; margin: 12px 0 14px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-soft, #e0c48a)); transform-origin: right center; position: relative; z-index: 1; }
+.why-p { margin: 0; font-size: 21px; line-height: 1.85; color: #e9e1cb; max-width: 62ch; position: relative; z-index: 1; }
+.why-w { display: inline-block; }
+.why-mark { position: absolute; left: 22px; top: 50%; translate: 0 -50%; font-family: var(--font-display); font-size: 230px; line-height: 1; color: var(--gold); opacity: .08; pointer-events: none; }
+.why-glow { position: absolute; inset: -40% 20%; background: radial-gradient(closest-side, rgba(197,160,89,.28), transparent 70%); pointer-events: none; opacity: 0; }
+@media (max-width: 640px) { .why { padding: 20px 20px 18px; } .why-t { font-size: 30px; } .why-p { font-size: 18px; } .why-mark { font-size: 150px; } }
